@@ -1,0 +1,39 @@
+@startuml PIM_Class
+package "modelo.dominio" {
+  class Cliente {
+    +Long id
+    +String nome
+    +String email
+    +String telefone
+    +String endereco
+    +List<Pedido> pedidos
+  }
+
+  class Produto {
+    +Long id
+    +String nome
+    +String descricao
+    +Double preco
+    +Integer estoque
+  }
+
+  class Pedido {
+    +Long id
+    +Date data
+    +Cliente cliente
+    +List<PedidoItem> items
+    +Double calcularTotal()
+  }
+
+  class PedidoItem {
+    +Long id
+    +Produto produto
+    +Integer quantidade
+    +Double precoUnitario
+  }
+
+  Cliente "1" -- "0..*" Pedido
+  Pedido "1" -- "0..*" PedidoItem
+  PedidoItem "*" -- "1" Produto
+}
+@enduml

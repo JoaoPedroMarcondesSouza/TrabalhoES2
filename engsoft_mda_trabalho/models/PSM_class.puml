@@ -1,0 +1,46 @@
+@startuml PSM_Class
+' PSM com anotações Java/JPA (comentários representam anotações)
+package "com.loja.model" {
+  class Cliente {
+    ' @Entity
+    ' @Table(name="clientes")
+    - Long id
+    - String nome
+    - String email
+    - String telefone
+    - String endereco
+    - List<Pedido> pedidos
+    + getId()
+    + setId()
+  }
+
+  class Produto {
+    ' @Entity
+    ' @Table(name="produtos")
+    - Long id
+    - String nome
+    - String descricao
+    - Double preco
+    - Integer estoque
+  }
+
+  class Pedido {
+    ' @Entity
+    ' @Table(name="pedidos")
+    - Long id
+    - Date data
+    - Cliente cliente
+    - List<PedidoItem> items
+    + calcularTotal()
+  }
+
+  class PedidoItem {
+    ' @Entity
+    ' @Table(name="pedido_items")
+    - Long id
+    - Produto produto
+    - Integer quantidade
+    - Double precoUnitario
+  }
+}
+@enduml

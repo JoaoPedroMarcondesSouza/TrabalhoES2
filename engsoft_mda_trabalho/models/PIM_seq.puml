@@ -1,0 +1,16 @@
+@startuml PIM_Sequence
+actor Cliente
+participant "Frontend" as FE
+participant "PedidoService" as PS
+participant "ProdutoRepo" as PR
+participant "PedidoRepo" as PER
+
+Cliente -> FE: Seleciona produto e quantidade
+FE -> PS: criarPedido(clienteId, itens)
+PS -> PR: verificarEstoque(produtoId)
+PR --> PS: estoqueDisponivel
+PS -> PER: salvar(pedido)
+PER --> PS: pedidoSalvo
+PS --> FE: pedidoCriado(id)
+FE --> Cliente: Confirmação de pedido
+@enduml

@@ -1,0 +1,12 @@
+@startuml CIM
+left to right direction
+actor "Cliente" as Cliente
+rectangle "LojaOnline" {
+  Cliente --> (Registrar-se)
+  Cliente --> (Login)
+  Cliente --> (Buscar Produtos)
+  Cliente --> (Criar Pedido)
+  (Cadastrar Produto) .> (Gerenciar Estoque) : <<admin>>
+  (Gerenciar Relatórios) : <<admin>>
+}
+@enduml
